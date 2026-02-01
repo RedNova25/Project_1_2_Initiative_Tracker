@@ -1,13 +1,21 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException
 from pydantic import ValidationError
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from app.routers import combatants, vectordb
+from app.services.sqldb_service import init_db, engine
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+    engine.dispose()
 
 
-
-app = FastAPI()
+app = FastAPI(lifespan=lifespan)
 app.include_router(combatants.router)
 app.include_router(vectordb.router)
 

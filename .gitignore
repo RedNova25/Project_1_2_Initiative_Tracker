@@ -1,4 +1,5 @@
 app/chroma_store
+app.db
 .idea/
 /Navigating CombatantModel Annotations.txt
 /project_1_feature_table.md

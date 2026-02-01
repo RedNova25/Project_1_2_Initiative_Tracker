@@ -1,4 +1,5 @@
 import asyncio
+import json
 from typing import Any
 
 from langchain_chroma import Chroma
@@ -12,8 +13,8 @@ EMBEDDING = OllamaEmbeddings(model="all-minilm:l6-v2") # The embedding model to 
 vector_store: dict[str, Chroma] = {}
 
 def combatant_to_document(combatant: CombatantModel) -> Document:
-    # TODO: do some string replacement to change dex_score to DEX (Dexterity)
-    return Document(page_content=combatant.model_dump_json())
+    # TODO: do some string replacement to change dex_score to DEX (Dexterity), may help with tasks
+    return Document(page_content=json.dumps(combatant.to_dict(), separators=(',', ':')).replace('"', ''))
 
 def get_vector_store(collection:str) -> Chroma:
     # Get (or create) the vector store instance
@@ -27,7 +28,7 @@ def get_vector_store(collection:str) -> Chroma:
         )
     return vector_store[collection]
 
-def ingest_combatants(combatants: list[CombatantModel]):
+def ingest_combatants_vector(combatants: list[CombatantModel]):
     combatant_store = get_vector_store("combatants")
     # make LangChain documents and ids to ingest
     docs = [
@@ -42,7 +43,7 @@ def update_combatant_vector(combatant: CombatantModel):
     combatant_store = get_vector_store("combatants")
     combatant_store.update_document(document_id=combatant.name, document=combatant_to_document(combatant))
 
-def delete_combatants(combatants: list[CombatantModel]):
+def delete_combatants_vector(combatants: list[CombatantModel]):
     combatant_store = get_vector_store("combatants")
     combatant_store.delete(ids=[combatant.name for combatant in combatants])
 
