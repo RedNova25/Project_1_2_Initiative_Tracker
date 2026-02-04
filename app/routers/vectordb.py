@@ -1,17 +1,13 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
+from app.models.search import SearchRequest
 from app.services.vectordb_service import similarity_search, get_vector_store
 
 router = APIRouter(
     prefix="/vectordb",
     tags=["vectordb"]
 )
-
-# Another quick model for similarity search request results
-class SearchRequest(BaseModel):
-    query: str = ""
-    k:int = 10
 
 # Endpoint for similarity search
 @router.post("/sim_search")

@@ -1,11 +1,10 @@
 app/chroma_store
 app.db
-.idea/
+/.idea/
 /Navigating CombatantModel Annotations.txt
 /project_1_feature_table.md
 /project_2_features.md
-/test.json
-/class_amounts.txt
+/data/
 
 ### defaults from a JetBrains gitignore
 
